@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-sentinel-portfolio"
+version = "1.1.0"
+description = "Read-only SQL Server diagnostics and reporting"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["customtkinter>=5.2,<6"]
+sql = ["pyodbc>=5,<6"]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1", "pyinstaller>=6,<7"]
+
+[project.scripts]
+sql-sentinel = "sql_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sql_sentinel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.setuptools.package-data]
+sql_sentinel = ["assets/*.png", "assets/*.ico"]
